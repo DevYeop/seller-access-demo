@@ -23,7 +23,7 @@ function createDemoServer() {
     res.setHeader('Content-Type', `${type}; charset=utf-8`);
     res.setHeader('X-Content-Type-Options', 'nosniff');
     if (req.method === 'HEAD') return res.end();
-    createReadStream(join(__dirname, 'public', file)).on('error', () => {
+    createReadStream(join(__dirname, 'docs', file)).on('error', () => {
       res.statusCode = 500;
       res.end('Demo asset unavailable');
     }).pipe(res);

@@ -4,6 +4,9 @@ const storageKey = 'seller-access-demo-sharing';
 const roleButtons = [...document.querySelectorAll('[data-role]')];
 const orderSelect = resolve('order-select');
 const consentButton = resolve('toggle-consent');
+const staticDemo = location.hostname === 'devyeop.github.io';
+const staticPolicy = staticDemo ? import('./demo-policy.js') : null;
+if (staticDemo) resolve('response').querySelector('summary').textContent = '이 역할의 모의 응답 보기';
 
 const roles = {
   buyer: ['구매자 주문 상세', '이 주문의 판매자 연락처 공유를 관리할 수 있습니다.'],
@@ -48,10 +51,18 @@ async function render() {
 
   try {
     const query = new URLSearchParams({ role, order, shared: shared ? 'yes' : 'no' });
-    const response = await fetch(`/api/order?${query}`, { signal: controller.signal });
-    const data = await response.json();
+    let code;
+    let data;
+    if (staticDemo) {
+      await staticPolicy;
+      [code, data] = globalThis.demoPolicy.projectOrder(query);
+    } else {
+      const response = await fetch(`/api/order?${query}`, { signal: controller.signal });
+      code = response.status;
+      data = await response.json();
+    }
     if (controller.signal.aborted) return;
-    if (!response.ok) {
+    if (code !== 200) {
       status.dataset.error = 'true';
       status.textContent = data.message;
       return;

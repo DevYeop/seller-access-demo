@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="같은 주문을 구매자, 판매자, 고객지원, 정산 담당의 화면에서 비교하는 핀테크 실습">
+  <title>주문 조회와 연락처 공유</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <header class="top"><span class="brand">핀테크 실습</span><span>가상 주문 · 실결제 없음</span></header>
+  <main>
+    <header class="intro">
+      <h1>같은 주문을 누가<br>어디까지 볼까요?</h1>
+      <p>구매자 화면에서 연락처 공유를 철회한 뒤, 판매자 화면을 다시 열어 보세요.</p>
+    </header>
+    <div class="workspace">
+      <aside class="controls" aria-label="시연 설정">
+        <h2>보는 사람</h2>
+        <div class="roles" aria-label="역할 선택">
+          <button data-role="buyer" aria-pressed="true">구매자</button>
+          <button data-role="seller" aria-pressed="false">입점 판매자</button>
+          <button data-role="support" aria-pressed="false">플랫폼 고객지원</button>
+          <button data-role="settlement" aria-pressed="false">플랫폼 정산 담당</button>
+        </div>
+        <label for="order-select">조회할 주문</label>
+        <select id="order-select">
+          <option value="R-1042">R-1042 · 본인 판매점 주문</option>
+          <option value="R-1043">R-1043 · 다른 판매점 주문</option>
+        </select>
+        <button id="reset" class="subtle">시연 처음부터</button>
+      </aside>
+      <section class="screen" aria-labelledby="view-title">
+        <header class="screen-header"><div><p id="view-order"></p><h2 id="view-title"></h2></div><span id="consent-badge" class="badge"></span></header>
+        <p class="hint" id="role-hint"></p>
+        <p id="status" role="status"></p>
+        <dl id="fields"></dl>
+        <section id="consent-panel" class="consent" hidden>
+          <div><h3>판매자에게 연락처 공유</h3><p>판매자는 가린 번호만 볼 수 있습니다. 철회해도 주문은 그대로 유지됩니다.</p></div>
+          <button id="toggle-consent" class="primary" disabled></button>
+        </section>
+        <details class="response" id="response" hidden><summary>이 역할에 서버가 보낸 응답 보기</summary><pre id="json"></pre></details>
+      </section>
+    </div>
+    <footer>역할 선택은 수업용입니다. 모든 이름과 번호는 가상 데이터입니다.</footer>
+  </main>
+</body>
+</html>
